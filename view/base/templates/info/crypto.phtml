@@ -15,7 +15,7 @@ $pageUrl = $block->getPaymentPageUrl();
             <?php foreach ($specificInfo as $label => $value): ?>
                 <tr>
                     <th scope="row"><?= $block->escapeHtml($label) ?></th>
-                    <td><?= /* @noEscape */ nl2br($block->escapeHtml(implode("\n", $block->getValueAsArray($value, true)))) ?></td>
+                    <td style="word-break: break-all; overflow-wrap: anywhere;"><?= /* @noEscape */ nl2br($block->escapeHtml(implode("\n", $block->getValueAsArray($value, true)))) ?></td>
                 </tr>
             <?php endforeach; ?>
         </table>
