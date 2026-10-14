@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <payment>
+            <!-- Settings shared by both crypto payment methods -->
+            <paygate_crypto_common>
+                <api_domain>api.paygate.to</api_domain>
+                <tolerance>0.99</tolerance>
+                <fees>0</fees>
+                <cancel_after>48</cancel_after>
+            </paygate_crypto_common>
+
+            <!-- Individual coins: QR code and address on your own store -->
+            <paygate_crypto>
+                <active>0</active>
+                <model>PayGateCryptoFacade</model>
+                <title>Cryptocurrency</title>
+                <description>Pay with your preferred cryptocurrency.</description>
+                <coins>{}</coins>
+                <order_status>paygate_crypto_pending</order_status>
+                <payment_action>authorize</payment_action>
+                <allowspecific>0</allowspecific>
+                <sort_order>30</sort_order>
+                <can_initialize>1</can_initialize>
+                <can_use_checkout>1</can_use_checkout>
+                <can_use_internal>0</can_use_internal>
+                <can_authorize>0</can_authorize>
+                <can_capture>0</can_capture>
+                <can_refund>0</can_refund>
+                <can_void>0</can_void>
+                <can_cancel>1</can_cancel>
+                <is_gateway>0</is_gateway>
+                <is_offline>0</is_offline>
+            </paygate_crypto>
+
+            <!-- Multicoin: the customer picks the coin on the hosted checkout page -->
+            <paygate_crypto_multi>
+                <active>0</active>
+                <model>PayGateCryptoMultiFacade</model>
+                <title>Cryptocurrency (all coins)</title>
+                <description>Choose your coin on the secure crypto checkout page.</description>
+                <checkout_domain>checkout.paygate.to</checkout_domain>
+                <logo_url/>
+                <background_color/>
+                <theme_color/>
+                <button_color/>
+                <wallet_evm/>
+                <wallet_btc/>
+                <wallet_bitcoincash/>
+                <wallet_ltc/>
+                <wallet_doge/>
+                <wallet_solana/>
+                <wallet_trc20/>
+                <wallet_xmr/>
+                <wallet_zec/>
+                <wallet_ton/>
+                <order_status>paygate_crypto_pending</order_status>
+                <payment_action>authorize</payment_action>
+                <allowspecific>0</allowspecific>
+                <sort_order>40</sort_order>
+                <can_initialize>1</can_initialize>
+                <can_use_checkout>1</can_use_checkout>
+                <can_use_internal>0</can_use_internal>
+                <can_authorize>0</can_authorize>
+                <can_capture>0</can_capture>
+                <can_refund>0</can_refund>
+                <can_void>0</can_void>
+                <can_cancel>1</can_cancel>
+                <is_gateway>0</is_gateway>
+                <is_offline>0</is_offline>
+            </paygate_crypto_multi>
+        </payment>
+    </default>
+</config>

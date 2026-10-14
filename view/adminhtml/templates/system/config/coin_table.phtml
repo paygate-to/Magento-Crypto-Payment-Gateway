@@ -1,0 +1,42 @@
+<?php
+/**
+ * @var \PayGate\CryptoPayment\Block\Adminhtml\System\Config\CoinTable $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$rows = $block->getRows();
+$name = $block->getInputName();
+?>
+<?php if ($block->hasListError()): ?>
+    <div class="message message-warning"><?= $escaper->escapeHtml(__('Could not load the coin list from PayGate right now. Please reload this page in a moment, or check your server\'s outbound HTTPS connection and the API Domain above. Coins you already set up are shown below and kept when you save.')) ?></div>
+<?php endif; ?>
+<?php if ($rows): ?>
+    <p class="note"><span><?= $escaper->escapeHtml(__('The coin list and icons are loaded live from PayGate. Tick a coin and enter the wallet that should receive its payouts. Coins without a wallet are not offered at checkout.')) ?></span></p>
+    <div class="paygate-coin-table" style="max-height:520px;overflow:auto;border:1px solid #e3e3e3;margin-top:8px">
+        <table class="admin__control-table" style="margin:0;width:100%;table-layout:fixed">
+            <thead>
+                <tr>
+                    <th style="width:70px"><?= $escaper->escapeHtml(__('Enable')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('Coin')) ?></th>
+                    <th style="width:48%"><?= $escaper->escapeHtml(__('Payout Wallet Address')) ?></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($rows as $row): ?>
+                    <?php $base = $name . '[' . $row['id'] . ']'; ?>
+                    <tr>
+                        <td style="text-align:center">
+                            <input type="hidden" name="<?= $escaper->escapeHtmlAttr($base . '[enabled]') ?>" value="0">
+                            <input type="checkbox" class="admin__control-checkbox" id="<?= $escaper->escapeHtmlAttr('pgc-coin-' . $row['id']) ?>" name="<?= $escaper->escapeHtmlAttr($base . '[enabled]') ?>" value="1"<?= $row['enabled'] ? ' checked' : '' ?>>
+                            <label class="admin__field-label" for="<?= $escaper->escapeHtmlAttr('pgc-coin-' . $row['id']) ?>"></label>
+                        </td>
+                        <td style="overflow-wrap:break-word">
+                            <?php if ($row['logo']): ?><img src="<?= $escaper->escapeUrl($row['logo']) ?>" alt="" width="20" height="20" loading="lazy" style="border-radius:50%;vertical-align:middle;margin-right:6px"><?php endif; ?>
+                            <?= $escaper->escapeHtml($row['label']) ?> <code><?= $escaper->escapeHtml($row['id']) ?></code>
+                        </td>
+                        <td><input type="text" class="input-text admin__control-text" style="width:100%" name="<?= $escaper->escapeHtmlAttr($base . '[wallet]') ?>" value="<?= $escaper->escapeHtmlAttr($row['wallet']) ?>" placeholder="<?= $escaper->escapeHtmlAttr(__('Payout Wallet Address')) ?>" autocomplete="off" spellcheck="false"></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+<?php endif; ?>

@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<csp_whitelist xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Csp:etc/csp_whitelist.xsd">
+    <policies>
+        <!-- Coin icons from the live PayGate coin list (checkout and admin coin table) -->
+        <policy id="img-src">
+            <values>
+                <value id="paygate-to" type="host">paygate.to</value>
+                <value id="paygate-to-subdomains" type="host">*.paygate.to</value>
+            </values>
+        </policy>
+    </policies>
+</csp_whitelist>

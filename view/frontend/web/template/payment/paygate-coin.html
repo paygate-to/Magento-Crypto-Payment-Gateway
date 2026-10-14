@@ -1,0 +1,59 @@
+<div class="payment-method" data-bind="css: {'_active': (getCode() == isChecked())}">
+    <div class="payment-method-title field choice">
+        <input type="radio"
+               name="payment[method]"
+               class="radio"
+               data-bind="attr: {'id': getCode()}, value: getCode(), checked: isChecked, click: selectPaymentMethod, visible: isRadioButtonVisible()"/>
+        <label data-bind="attr: {'for': getCode()}" class="label"><span data-bind="text: getTitle()"></span></label>
+    </div>
+    <div class="payment-method-content">
+        <!-- ko foreach: getRegion('messages') -->
+        <!-- ko template: getTemplate() --><!-- /ko -->
+        <!--/ko-->
+        <div class="payment-method-billing-address">
+            <!-- ko foreach: $parent.getRegion(getBillingAddressFormName()) -->
+            <!-- ko template: getTemplate() --><!-- /ko -->
+            <!--/ko-->
+        </div>
+        <!-- ko if: getDescription() -->
+        <p class="paygate-description" data-bind="text: getDescription()"></p>
+        <!-- /ko -->
+        <div class="field required paygate-crypto-coin-select">
+            <label class="label" data-bind="attr: {'for': getCode() + '_coin'}"><span data-bind="i18n: 'Cryptocurrency'"></span></label>
+            <div class="control">
+                <select class="select"
+                        data-bind="attr: {'id': getCode() + '_coin', 'name': 'payment[coin]'},
+                                   options: getCoins(),
+                                   optionsText: 'label',
+                                   optionsValue: 'id',
+                                   optionsCaption: $t('Select a coin...'),
+                                   value: selectedCoin">
+                </select>
+                <!-- ko if: getSelectedLogo() -->
+                <img data-bind="attr: {src: getSelectedLogo()}" alt="" width="24" height="24" class="paygate-crypto-coin-logo"/>
+                <!-- /ko -->
+            </div>
+        </div>
+        <p class="paygate-note"><!-- ko i18n: 'After you place the order you will see the QR code, the exact amount and the address to pay to.' --><!-- /ko --></p>
+        <div class="checkout-agreements-block">
+            <!-- ko foreach: $parent.getRegion('before-place-order') -->
+            <!-- ko template: getTemplate() --><!-- /ko -->
+            <!--/ko-->
+        </div>
+        <div class="actions-toolbar">
+            <div class="primary">
+                <button class="action primary checkout"
+                        type="submit"
+                        data-bind="
+                        click: placeOrder,
+                        attr: {title: $t('Place Order')},
+                        css: {disabled: !isPlaceOrderActionAllowed()},
+                        enable: (getCode() == isChecked())
+                        "
+                        disabled>
+                    <span data-bind="i18n: 'Place Order'"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

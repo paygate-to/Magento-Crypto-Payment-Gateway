@@ -1,0 +1,199 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="payment">
+            <group id="paygate_crypto_gateway" translate="label comment" sortOrder="41" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>PayGate.to Crypto Payments (instant payouts, no KYC)</label>
+                <comment><![CDATA[Accept Bitcoin, Ethereum, USDT, USDC, Solana, Monero and more. Crypto is forwarded instantly to your own payout wallets, without KYC. Use self-custodial wallets that you control, never exchange deposit addresses. <a href="https://paygate.to/crypto-payment-gateway-no-kyc-instant-payouts/" target="_blank" rel="noopener">How it works</a> &middot; <a href="https://paygate.to/white-label-api-custom-domain-guide/" target="_blank" rel="noopener">Custom domain guide</a>]]></comment>
+
+                <group id="settings" translate="label comment" sortOrder="10" showInDefault="1" showInWebsite="1">
+                    <label>General settings (shared by both payment methods)</label>
+                    <field id="api_domain" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1">
+                        <label>API Domain</label>
+                        <config_path>payment/paygate_crypto_common/api_domain</config_path>
+                        <backend_model>PayGate\CryptoPayment\Model\Config\Backend\ApiDomain</backend_model>
+                        <comment><![CDATA[Your free dedicated API endpoint from the <a href="https://paygate.to/white-label-api-custom-domain-guide/#dedicated-endpoint" target="_blank" rel="noopener">custom domain guide</a>, for example api-yourshop-1a2b&hellip;.paygate.to. Leave as api.paygate.to to use the shared API.]]></comment>
+                    </field>
+                    <field id="tolerance" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1">
+                        <label>Underpaid Tolerance</label>
+                        <config_path>payment/paygate_crypto_common/tolerance</config_path>
+                        <source_model>PayGate\CryptoPayment\Model\Config\Source\Tolerance</source_model>
+                        <comment>Accept a payment that is slightly below the order total. Crypto rates move, so 1% or more is recommended.</comment>
+                    </field>
+                    <field id="fees" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1">
+                        <label>Customer Pays Blockchain Fees</label>
+                        <config_path>payment/paygate_crypto_common/fees</config_path>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                        <comment>Add the estimated blockchain fee to the amount the customer must send.</comment>
+                    </field>
+                    <field id="cancel_after" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1">
+                        <label>Cancel Unpaid Orders After (hours)</label>
+                        <config_path>payment/paygate_crypto_common/cancel_after</config_path>
+                        <frontend_class>validate-digits</frontend_class>
+                        <comment>Orders still awaiting crypto payment after this many hours are cancelled and their stock is released. Orders that received a payment are never cancelled. 0 = never. Requires Magento cron.</comment>
+                    </field>
+                </group>
+
+                <group id="coin" translate="label comment" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Individual coins (QR code on your store)</label>
+                    <comment>The customer picks a coin at checkout and sees a QR code, the exact amount and a unique address on your own order confirmation page.</comment>
+                    <field id="active" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1">
+                        <label>Enabled</label>
+                        <config_path>payment/paygate_crypto/active</config_path>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    </field>
+                    <field id="title" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>Title</label>
+                        <config_path>payment/paygate_crypto/title</config_path>
+                    </field>
+                    <field id="description" translate="label" type="textarea" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>Description</label>
+                        <config_path>payment/paygate_crypto/description</config_path>
+                    </field>
+                    <field id="coins" translate="label" sortOrder="40" showInDefault="1" showInWebsite="1">
+                        <label>Accepted Coins</label>
+                        <config_path>payment/paygate_crypto/coins</config_path>
+                        <frontend_model>PayGate\CryptoPayment\Block\Adminhtml\System\Config\CoinTable</frontend_model>
+                        <backend_model>PayGate\CryptoPayment\Model\Config\Backend\Coins</backend_model>
+                    </field>
+                    <field id="allowspecific" translate="label" type="allowspecific" sortOrder="50" showInDefault="1" showInWebsite="1">
+                        <label>Payment from Applicable Countries</label>
+                        <config_path>payment/paygate_crypto/allowspecific</config_path>
+                        <source_model>Magento\Payment\Model\Config\Source\Allspecificcountries</source_model>
+                    </field>
+                    <field id="specificcountry" translate="label" type="multiselect" sortOrder="60" showInDefault="1" showInWebsite="1">
+                        <label>Payment from Specific Countries</label>
+                        <config_path>payment/paygate_crypto/specificcountry</config_path>
+                        <source_model>Magento\Directory\Model\Config\Source\Country</source_model>
+                        <can_be_empty>1</can_be_empty>
+                        <depends>
+                            <field id="allowspecific">1</field>
+                        </depends>
+                    </field>
+                    <field id="sort_order" translate="label" type="text" sortOrder="70" showInDefault="1" showInWebsite="1">
+                        <label>Sort Order</label>
+                        <config_path>payment/paygate_crypto/sort_order</config_path>
+                        <frontend_class>validate-number</frontend_class>
+                    </field>
+                </group>
+
+                <group id="multi" translate="label comment" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Multicoin (hosted checkout, all coins)</label>
+                    <comment>One payment option for all supported coins: the customer picks a coin on the PayGate hosted checkout page. Fill in a payout wallet for each network you want to accept.</comment>
+                    <field id="active" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1">
+                        <label>Enabled</label>
+                        <config_path>payment/paygate_crypto_multi/active</config_path>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    </field>
+                    <field id="title" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>Title</label>
+                        <config_path>payment/paygate_crypto_multi/title</config_path>
+                    </field>
+                    <field id="description" translate="label" type="textarea" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>Description</label>
+                        <config_path>payment/paygate_crypto_multi/description</config_path>
+                    </field>
+                    <field id="checkout_domain" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1">
+                        <label>Custom Domain</label>
+                        <config_path>payment/paygate_crypto_multi/checkout_domain</config_path>
+                        <backend_model>PayGate\CryptoPayment\Model\Config\Backend\CheckoutDomain</backend_model>
+                        <comment><![CDATA[Domain of the hosted checkout page. Leave as checkout.paygate.to, or use your own domain from the <a href="https://paygate.to/white-label-api-custom-domain-guide/" target="_blank" rel="noopener">custom domain guide</a>.]]></comment>
+                    </field>
+                    <field id="wallet_evm" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1">
+                        <label>EVM Wallet (ETH, ERC20, BEP20, Polygon, Arbitrum, Base, Optimism, Avalanche-C)</label>
+                        <config_path>payment/paygate_crypto_multi/wallet_evm</config_path>
+                        <backend_model>PayGate\CryptoPayment\Model\Config\Backend\Address</backend_model>
+                    </field>
+                    <field id="wallet_btc" translate="label" type="text" sortOrder="51" showInDefault="1" showInWebsite="1">
+                        <label>Bitcoin Wallet (BTC)</label>
+                        <config_path>payment/paygate_crypto_multi/wallet_btc</config_path>
+                        <backend_model>PayGate\CryptoPayment\Model\Config\Backend\Address</backend_model>
+                    </field>
+                    <field id="wallet_bitcoincash" translate="label" type="text" sortOrder="52" showInDefault="1" showInWebsite="1">
+                        <label>Bitcoin Cash Wallet (BCH)</label>
+                        <config_path>payment/paygate_crypto_multi/wallet_bitcoincash</config_path>
+                        <backend_model>PayGate\CryptoPayment\Model\Config\Backend\Address</backend_model>
+                    </field>
+                    <field id="wallet_ltc" translate="label" type="text" sortOrder="53" showInDefault="1" showInWebsite="1">
+                        <label>Litecoin Wallet (LTC)</label>
+                        <config_path>payment/paygate_crypto_multi/wallet_ltc</config_path>
+                        <backend_model>PayGate\CryptoPayment\Model\Config\Backend\Address</backend_model>
+                    </field>
+                    <field id="wallet_doge" translate="label" type="text" sortOrder="54" showInDefault="1" showInWebsite="1">
+                        <label>Dogecoin Wallet (DOGE)</label>
+                        <config_path>payment/paygate_crypto_multi/wallet_doge</config_path>
+                        <backend_model>PayGate\CryptoPayment\Model\Config\Backend\Address</backend_model>
+                    </field>
+                    <field id="wallet_solana" translate="label" type="text" sortOrder="55" showInDefault="1" showInWebsite="1">
+                        <label>Solana Wallet (SOL and Solana tokens)</label>
+                        <config_path>payment/paygate_crypto_multi/wallet_solana</config_path>
+                        <backend_model>PayGate\CryptoPayment\Model\Config\Backend\Address</backend_model>
+                    </field>
+                    <field id="wallet_trc20" translate="label" type="text" sortOrder="56" showInDefault="1" showInWebsite="1">
+                        <label>Tron Wallet (TRX, TRC20 USDT)</label>
+                        <config_path>payment/paygate_crypto_multi/wallet_trc20</config_path>
+                        <backend_model>PayGate\CryptoPayment\Model\Config\Backend\Address</backend_model>
+                    </field>
+                    <field id="wallet_xmr" translate="label" type="text" sortOrder="57" showInDefault="1" showInWebsite="1">
+                        <label>Monero Wallet (XMR)</label>
+                        <config_path>payment/paygate_crypto_multi/wallet_xmr</config_path>
+                        <backend_model>PayGate\CryptoPayment\Model\Config\Backend\Address</backend_model>
+                    </field>
+                    <field id="wallet_zec" translate="label" type="text" sortOrder="58" showInDefault="1" showInWebsite="1">
+                        <label>Zcash Wallet (ZEC)</label>
+                        <config_path>payment/paygate_crypto_multi/wallet_zec</config_path>
+                        <backend_model>PayGate\CryptoPayment\Model\Config\Backend\Address</backend_model>
+                    </field>
+                    <field id="wallet_ton" translate="label" type="text" sortOrder="59" showInDefault="1" showInWebsite="1">
+                        <label>TON Wallet (Toncoin, TON USDT)</label>
+                        <config_path>payment/paygate_crypto_multi/wallet_ton</config_path>
+                        <backend_model>PayGate\CryptoPayment\Model\Config\Backend\Address</backend_model>
+                    </field>
+                    <field id="logo_url" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="1">
+                        <label>Logo URL</label>
+                        <config_path>payment/paygate_crypto_multi/logo_url</config_path>
+                        <backend_model>PayGate\CryptoPayment\Model\Config\Backend\LogoUrl</backend_model>
+                        <comment>Optional: your logo on the hosted checkout page (https:// image URL).</comment>
+                    </field>
+                    <field id="background_color" translate="label comment" type="text" sortOrder="61" showInDefault="1" showInWebsite="1">
+                        <label>Background Color</label>
+                        <config_path>payment/paygate_crypto_multi/background_color</config_path>
+                        <backend_model>PayGate\CryptoPayment\Model\Config\Backend\Color</backend_model>
+                        <comment>Optional. A HEX color code such as #ffffff, or a CSS color name.</comment>
+                    </field>
+                    <field id="theme_color" translate="label comment" type="text" sortOrder="62" showInDefault="1" showInWebsite="1">
+                        <label>Theme Color</label>
+                        <config_path>payment/paygate_crypto_multi/theme_color</config_path>
+                        <backend_model>PayGate\CryptoPayment\Model\Config\Backend\Color</backend_model>
+                        <comment>Optional. A HEX color code such as #1d4ed8, or a CSS color name.</comment>
+                    </field>
+                    <field id="button_color" translate="label comment" type="text" sortOrder="63" showInDefault="1" showInWebsite="1">
+                        <label>Button Color</label>
+                        <config_path>payment/paygate_crypto_multi/button_color</config_path>
+                        <backend_model>PayGate\CryptoPayment\Model\Config\Backend\Color</backend_model>
+                        <comment>Optional. A HEX color code such as #1d4ed8, or a CSS color name.</comment>
+                    </field>
+                    <field id="allowspecific" translate="label" type="allowspecific" sortOrder="70" showInDefault="1" showInWebsite="1">
+                        <label>Payment from Applicable Countries</label>
+                        <config_path>payment/paygate_crypto_multi/allowspecific</config_path>
+                        <source_model>Magento\Payment\Model\Config\Source\Allspecificcountries</source_model>
+                    </field>
+                    <field id="specificcountry" translate="label" type="multiselect" sortOrder="80" showInDefault="1" showInWebsite="1">
+                        <label>Payment from Specific Countries</label>
+                        <config_path>payment/paygate_crypto_multi/specificcountry</config_path>
+                        <source_model>Magento\Directory\Model\Config\Source\Country</source_model>
+                        <can_be_empty>1</can_be_empty>
+                        <depends>
+                            <field id="allowspecific">1</field>
+                        </depends>
+                    </field>
+                    <field id="sort_order" translate="label" type="text" sortOrder="90" showInDefault="1" showInWebsite="1">
+                        <label>Sort Order</label>
+                        <config_path>payment/paygate_crypto_multi/sort_order</config_path>
+                        <frontend_class>validate-number</frontend_class>
+                    </field>
+                </group>
+            </group>
+        </section>
+    </system>
+</config>

@@ -1,0 +1,125 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Payment method facades -->
+    <virtualType name="PayGateCryptoFacade" type="Magento\Payment\Model\Method\Adapter">
+        <arguments>
+            <argument name="code" xsi:type="const">PayGate\CryptoPayment\Model\Config::METHOD_COIN</argument>
+            <argument name="formBlockType" xsi:type="string">Magento\Payment\Block\Form</argument>
+            <argument name="infoBlockType" xsi:type="string">PayGate\CryptoPayment\Block\Info</argument>
+            <argument name="valueHandlerPool" xsi:type="object">PayGateCryptoValueHandlerPool</argument>
+            <argument name="validatorPool" xsi:type="object">PayGateCryptoValidatorPool</argument>
+            <argument name="commandPool" xsi:type="object">PayGateCryptoCommandPool</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="PayGateCryptoMultiFacade" type="Magento\Payment\Model\Method\Adapter">
+        <arguments>
+            <argument name="code" xsi:type="const">PayGate\CryptoPayment\Model\Config::METHOD_MULTI</argument>
+            <argument name="formBlockType" xsi:type="string">Magento\Payment\Block\Form</argument>
+            <argument name="infoBlockType" xsi:type="string">PayGate\CryptoPayment\Block\Info</argument>
+            <argument name="valueHandlerPool" xsi:type="object">PayGateCryptoMultiValueHandlerPool</argument>
+            <argument name="validatorPool" xsi:type="object">PayGateCryptoMultiValidatorPool</argument>
+            <argument name="commandPool" xsi:type="object">PayGateCryptoCommandPool</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Method configuration readers -->
+    <virtualType name="PayGateCryptoGatewayConfig" type="Magento\Payment\Gateway\Config\Config">
+        <arguments>
+            <argument name="methodCode" xsi:type="const">PayGate\CryptoPayment\Model\Config::METHOD_COIN</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="PayGateCryptoMultiGatewayConfig" type="Magento\Payment\Gateway\Config\Config">
+        <arguments>
+            <argument name="methodCode" xsi:type="const">PayGate\CryptoPayment\Model\Config::METHOD_MULTI</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="PayGateCryptoValueHandler" type="Magento\Payment\Gateway\Config\ConfigValueHandler">
+        <arguments>
+            <argument name="configInterface" xsi:type="object">PayGateCryptoGatewayConfig</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="PayGateCryptoMultiValueHandler" type="Magento\Payment\Gateway\Config\ConfigValueHandler">
+        <arguments>
+            <argument name="configInterface" xsi:type="object">PayGateCryptoMultiGatewayConfig</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="PayGateCryptoValueHandlerPool" type="Magento\Payment\Gateway\Config\ValueHandlerPool">
+        <arguments>
+            <argument name="handlers" xsi:type="array">
+                <item name="default" xsi:type="string">PayGateCryptoValueHandler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="PayGateCryptoMultiValueHandlerPool" type="Magento\Payment\Gateway\Config\ValueHandlerPool">
+        <arguments>
+            <argument name="handlers" xsi:type="array">
+                <item name="default" xsi:type="string">PayGateCryptoMultiValueHandler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Applicable countries (availability without a usable wallet: Observer\MethodAvailability) -->
+    <virtualType name="PayGateCryptoCountryValidator" type="Magento\Payment\Gateway\Validator\CountryValidator">
+        <arguments>
+            <argument name="config" xsi:type="object">PayGateCryptoGatewayConfig</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="PayGateCryptoMultiCountryValidator" type="Magento\Payment\Gateway\Validator\CountryValidator">
+        <arguments>
+            <argument name="config" xsi:type="object">PayGateCryptoMultiGatewayConfig</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="PayGateCryptoValidatorPool" type="Magento\Payment\Gateway\Validator\ValidatorPool">
+        <arguments>
+            <argument name="validators" xsi:type="array">
+                <item name="country" xsi:type="string">PayGateCryptoCountryValidator</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="PayGateCryptoMultiValidatorPool" type="Magento\Payment\Gateway\Validator\ValidatorPool">
+        <arguments>
+            <argument name="validators" xsi:type="array">
+                <item name="country" xsi:type="string">PayGateCryptoMultiCountryValidator</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Commands: only "initialize" (create the payment at PayGate while the order is placed) -->
+    <virtualType name="PayGateCryptoCommandPool" type="Magento\Payment\Gateway\Command\CommandPool">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="initialize" xsi:type="string">PayGate\CryptoPayment\Gateway\Command\InitializeCommand</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Dedicated log file: var/log/paygate_crypto.log -->
+    <virtualType name="PayGateCryptoLogHandler" type="Magento\Framework\Logger\Handler\Base">
+        <arguments>
+            <argument name="fileName" xsi:type="string">/var/log/paygate_crypto.log</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="PayGateCryptoLogger" type="Magento\Framework\Logger\Monolog">
+        <arguments>
+            <argument name="name" xsi:type="string">paygate_crypto</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="debug" xsi:type="object">PayGateCryptoLogHandler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="PayGate\CryptoPayment\Gateway\Command\InitializeCommand">
+        <arguments>
+            <argument name="logger" xsi:type="object">PayGateCryptoLogger</argument>
+        </arguments>
+    </type>
+    <type name="PayGate\CryptoPayment\Controller\Callback\Index">
+        <arguments>
+            <argument name="logger" xsi:type="object">PayGateCryptoLogger</argument>
+        </arguments>
+    </type>
+    <type name="PayGate\CryptoPayment\Model\OrderPayment">
+        <arguments>
+            <argument name="logger" xsi:type="object">PayGateCryptoLogger</argument>
+        </arguments>
+    </type>
+</config>

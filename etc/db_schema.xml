@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <!-- One crypto payment per order: quote, pay-in address, amounts received and transactions -->
+    <table name="paygate_crypto_payment" resource="sales" engine="innodb" comment="PayGate.to crypto payments">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true" comment="Entity ID"/>
+        <column xsi:type="varchar" name="increment_id" length="50" nullable="false" comment="Order increment ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0" comment="Store ID"/>
+        <column xsi:type="varchar" name="mode" length="8" nullable="false" comment="coin or multi"/>
+        <column xsi:type="varchar" name="coin" length="80" nullable="false" default="" comment="Coin ID"/>
+        <column xsi:type="varchar" name="coin_label" length="128" nullable="false" default="" comment="Coin label"/>
+        <column xsi:type="varchar" name="address_in" length="255" nullable="false" default="" comment="Pay-in address"/>
+        <column xsi:type="text" name="payment_token" nullable="true" comment="Multicoin payment token"/>
+        <column xsi:type="text" name="ipn_token" nullable="true" comment="IPN token for PayGate support"/>
+        <column xsi:type="varchar" name="display_total" length="40" nullable="false" default="" comment="Coin amount quoted"/>
+        <column xsi:type="mediumtext" name="qr_code" nullable="true" comment="QR code PNG, base64"/>
+        <column xsi:type="decimal" name="amount" scale="6" precision="20" unsigned="false" nullable="false" default="0" comment="Order total"/>
+        <column xsi:type="varchar" name="currency" length="3" nullable="false" default="" comment="Order currency"/>
+        <column xsi:type="decimal" name="tolerance" scale="2" precision="4" unsigned="false" nullable="false" default="0.99" comment="Underpaid tolerance"/>
+        <column xsi:type="boolean" name="fees" nullable="false" default="false" comment="Customer pays blockchain fees"/>
+        <column xsi:type="varchar" name="api_host" length="253" nullable="false" default="" comment="API host"/>
+        <column xsi:type="varchar" name="nonce" length="64" nullable="false" comment="Callback nonce"/>
+        <column xsi:type="varchar" name="status_key" length="64" nullable="false" comment="Payment page key"/>
+        <column xsi:type="text" name="callback_url" nullable="false" comment="Callback URL registered at PayGate"/>
+        <column xsi:type="datetime" name="quoted_at" nullable="false" comment="Quote time (UTC)"/>
+        <column xsi:type="varchar" name="status" length="16" nullable="false" default="pending" comment="pending, failed or paid"/>
+        <column xsi:type="decimal" name="received_total" scale="6" precision="20" unsigned="false" nullable="false" default="0" comment="Received, in order currency"/>
+        <column xsi:type="decimal" name="received_coin" scale="10" precision="30" unsigned="false" nullable="false" default="0" comment="Received in the quoted coin"/>
+        <column xsi:type="text" name="txids" nullable="true" comment="Counted transaction IDs"/>
+        <column xsi:type="varchar" name="paid_coin" length="80" nullable="false" default="" comment="Last paid coin"/>
+        <column xsi:type="varchar" name="value_coin" length="40" nullable="false" default="" comment="Last value received"/>
+        <column xsi:type="varchar" name="txid_in" length="255" nullable="false" default="" comment="Last TXID in"/>
+        <column xsi:type="varchar" name="txid_out" length="255" nullable="false" default="" comment="Last TXID out"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created at"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Updated at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="PAYGATE_CRYPTO_PAYMENT_INCREMENT_ID_STORE_ID">
+            <column name="increment_id"/>
+            <column name="store_id"/>
+        </constraint>
+    </table>
+</schema>

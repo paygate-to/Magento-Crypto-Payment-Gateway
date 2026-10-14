@@ -1,0 +1,28 @@
+<?php
+/**
+ * @var \PayGate\CryptoPayment\Block\Info $block
+ */
+$specificInfo = $block->getSpecificInformation();
+$title = $block->escapeHtml($block->getMethod()->getTitle());
+$pageUrl = $block->getPaymentPageUrl();
+?>
+<dl class="payment-method paygate-crypto">
+    <dt class="title"><?= /* @noEscape */ $title ?></dt>
+<?php if ($specificInfo): ?>
+    <dd class="content">
+        <table class="data table">
+            <caption class="table-caption"><?= /* @noEscape */ $title ?></caption>
+            <?php foreach ($specificInfo as $label => $value): ?>
+                <tr>
+                    <th scope="row"><?= $block->escapeHtml($label) ?></th>
+                    <td><?= /* @noEscape */ nl2br($block->escapeHtml(implode("\n", $block->getValueAsArray($value, true)))) ?></td>
+                </tr>
+            <?php endforeach; ?>
+        </table>
+    </dd>
+<?php endif; ?>
+<?php if ($pageUrl !== ''): ?>
+    <dd class="content"><a href="<?= $block->escapeUrl($pageUrl) ?>"><?= $block->escapeHtml(__('Open the payment page')) ?></a></dd>
+<?php endif; ?>
+</dl>
+<?= $block->getChildHtml() ?>

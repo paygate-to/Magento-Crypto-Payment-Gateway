@@ -1,0 +1,40 @@
+{
+    "paygate_crypto_payment": {
+        "column": {
+            "entity_id": true,
+            "increment_id": true,
+            "store_id": true,
+            "mode": true,
+            "coin": true,
+            "coin_label": true,
+            "address_in": true,
+            "payment_token": true,
+            "ipn_token": true,
+            "display_total": true,
+            "qr_code": true,
+            "amount": true,
+            "currency": true,
+            "tolerance": true,
+            "fees": true,
+            "api_host": true,
+            "nonce": true,
+            "status_key": true,
+            "callback_url": true,
+            "quoted_at": true,
+            "status": true,
+            "received_total": true,
+            "received_coin": true,
+            "txids": true,
+            "paid_coin": true,
+            "value_coin": true,
+            "txid_in": true,
+            "txid_out": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "PAYGATE_CRYPTO_PAYMENT_INCREMENT_ID_STORE_ID": true
+        }
+    }
+}

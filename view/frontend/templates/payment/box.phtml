@@ -1,0 +1,47 @@
+<?php
+/**
+ * @var \PayGate\CryptoPayment\Block\Payment\Box $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$record = $block->getRecord();
+$status = (string) $record['status'];
+$statusClass = $status === 'paid' ? 'success' : (in_array($status, ['failed', 'cancelled'], true) ? 'error' : 'notice');
+$payable = \PayGate\CryptoPayment\Model\PaymentView::isPayable($record);
+$init = [
+    '[data-role="paygate-crypto-box"]' => [
+        'PayGate_CryptoPayment/js/payment-box' => [
+            'statusUrl' => $block->getStatusUrl(),
+            'status' => $status,
+            'copiedText' => (string) __('Copied'),
+            'errorText' => (string) __('Could not check the payment status. Please refresh the page.'),
+        ],
+    ],
+];
+?>
+<section class="paygate-crypto-box" data-role="paygate-crypto-box">
+    <?php if ($record['mode'] === 'coin'): ?>
+        <h2 class="paygate-crypto-title"><?= $escaper->escapeHtml(__('Please complete your payment')) ?></h2>
+        <div class="paygate-crypto-details" data-role="paygate-details"<?= $payable ? '' : ' hidden' ?>>
+            <?php if ((string) $record['qr_code'] !== ''): ?>
+                <img class="paygate-crypto-qr" src="data:image/png;base64,<?= $escaper->escapeHtmlAttr($record['qr_code']) ?>" alt="<?= $escaper->escapeHtmlAttr($record['address_in']) ?>" width="280" height="280">
+            <?php endif; ?>
+            <p class="paygate-crypto-send"><?= /* @noEscape */ $block->getSendHtml() ?></p>
+            <div class="paygate-crypto-address">
+                <input type="text" class="input-text" data-role="paygate-address" value="<?= $escaper->escapeHtmlAttr($record['address_in']) ?>" readonly aria-label="<?= $escaper->escapeHtmlAttr(__('Payment address')) ?>">
+                <button type="button" class="action primary" data-role="paygate-copy"><span><?= $escaper->escapeHtml(__('Copy')) ?></span></button>
+            </div>
+            <p class="paygate-crypto-hint"><?= $escaper->escapeHtml(__('Send the exact amount of the selected coin on the right network. This amount is guaranteed for 3 hours. Your order is updated automatically once the payment is confirmed on the blockchain.')) ?></p>
+        </div>
+    <?php else: ?>
+        <h2 class="paygate-crypto-title"><?= $escaper->escapeHtml(__('Crypto payment')) ?></h2>
+        <?php if ($block->getHostedUrl() !== ''): ?>
+            <p><?= $escaper->escapeHtml(__('Complete your payment on the secure crypto checkout page.')) ?></p>
+            <p><a class="action primary" href="<?= $escaper->escapeUrl($block->getHostedUrl()) ?>" rel="noopener"><span><?= $escaper->escapeHtml(__('Go to the payment page')) ?></span></a></p>
+        <?php endif; ?>
+    <?php endif; ?>
+    <div class="message <?= /* @noEscape */ $statusClass ?>" role="status" data-role="paygate-status"><div><?= $escaper->escapeHtml($block->getStatusMessage()) ?></div></div>
+    <?php if (!$block->isPaymentPage() && $payable): ?>
+        <p class="paygate-crypto-link"><?= $escaper->escapeHtml(__('You can come back to this payment at any time:')) ?> <a href="<?= $escaper->escapeUrl($block->getViewUrl()) ?>"><?= $escaper->escapeHtml(__('open the payment page')) ?></a></p>
+    <?php endif; ?>
+</section>
+<script type="text/x-magento-init"><?= /* @noEscape */ json_encode($init, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
