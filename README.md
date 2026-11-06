@@ -13,7 +13,7 @@ Magento 2 crypto payment gateway with instant payouts. No KYC crypto payment gat
 * If the customer sends less than the order total, the rest can be sent to the same address and both payments are added up.
 * If the customer made a mistake sending to the wrong token or sending through the wrong network our system will still forward the crypto to you automatically for all supported tokens across all chains.
 * Works with your own dedicated API endpoint and custom checkout domain from the [white label guide](https://paygate.to/white-label-api-custom-domain-guide/).
-* 1.5% flat rate fee + blockchain fees.
+* 1% flat rate fee + blockchain fees.
 * You can accept payments worldwide without restrictions due to the decentralized nature of how cryptocurrencies work.
 * Multi-currency support.
 * Supported networks: BTC – BCH – Monero (XMR) - Zcash LTC – doge – ETH – TRC20 – ERC20 – BEP20 – Arbitrum – Polygon – AVAX-C – Optimism – Base – Solana [check the full list of supported coins and minimum order value per coin](https://paygate.to/crypto-payment-gateway-no-kyc-instant-payouts/#minimumorder).
