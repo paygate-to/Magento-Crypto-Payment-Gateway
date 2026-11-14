@@ -54,6 +54,7 @@
                 <wallet_xmr/>
                 <wallet_zec/>
                 <wallet_ton/>
+                <wallet_xrp/>
                 <order_status>paygate_crypto_pending</order_status>
                 <payment_action>authorize</payment_action>
                 <allowspecific>0</allowspecific>

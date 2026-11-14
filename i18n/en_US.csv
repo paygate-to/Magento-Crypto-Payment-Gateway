@@ -94,6 +94,8 @@ Description,Description
 "Monero Wallet (XMR)","Monero Wallet (XMR)"
 "Zcash Wallet (ZEC)","Zcash Wallet (ZEC)"
 "TON Wallet (Toncoin, TON USDT)","TON Wallet (Toncoin, TON USDT)"
+"XRP Wallet (XRP Ledger)","XRP Wallet (XRP Ledger)"
+"r..., r...?dt=TAG with a destination tag, or an X-address.","r..., r...?dt=TAG with a destination tag, or an X-address."
 "Logo URL","Logo URL"
 "Optional: your logo on the hosted checkout page (https:// image URL).","Optional: your logo on the hosted checkout page (https:// image URL)."
 "Background Color","Background Color"

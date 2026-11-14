@@ -149,6 +149,12 @@
                         <config_path>payment/paygate_crypto_multi/wallet_ton</config_path>
                         <backend_model>PayGate\CryptoPayment\Model\Config\Backend\Address</backend_model>
                     </field>
+                    <field id="wallet_xrp" translate="label comment" type="text" sortOrder="59" showInDefault="1" showInWebsite="1">
+                        <label>XRP Wallet (XRP Ledger)</label>
+                        <comment>r..., r...?dt=TAG with a destination tag, or an X-address.</comment>
+                        <config_path>payment/paygate_crypto_multi/wallet_xrp</config_path>
+                        <backend_model>PayGate\CryptoPayment\Model\Config\Backend\Address</backend_model>
+                    </field>
                     <field id="logo_url" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="1">
                         <label>Logo URL</label>
                         <config_path>payment/paygate_crypto_multi/logo_url</config_path>

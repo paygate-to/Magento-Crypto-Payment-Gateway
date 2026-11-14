@@ -19,7 +19,7 @@ class Config
     const DEFAULT_CHECKOUT_DOMAIN = 'checkout.paygate.to';
 
     /** Payout wallet per network family accepted by crypto/multi-hosted-wallet.php */
-    const MULTI_WALLETS = ['evm', 'btc', 'bitcoincash', 'ltc', 'doge', 'solana', 'trc20', 'xmr', 'zec', 'ton'];
+    const MULTI_WALLETS = ['evm', 'btc', 'bitcoincash', 'ltc', 'doge', 'solana', 'trc20', 'xmr', 'zec', 'ton', 'xrp'];
 
     /** Underpaid tolerance: share of the order total that must arrive. */
     const TOLERANCES = [
