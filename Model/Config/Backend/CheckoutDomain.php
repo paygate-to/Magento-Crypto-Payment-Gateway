@@ -6,11 +6,12 @@ use PayGate\CryptoPayment\Model\Config;
 class CheckoutDomain extends Domain
 {
     /**
+     * @param string $host
      * @return string
      */
-    protected function defaultHost()
+    protected function checkHost($host)
     {
-        return Config::DEFAULT_CHECKOUT_DOMAIN;
+        return Config::checkoutHost($host);
     }
 
     /**
@@ -18,6 +19,6 @@ class CheckoutDomain extends Domain
      */
     protected function errorMessage()
     {
-        return __('Custom Domain: enter a domain name only, for example checkout.yourdomain.com');
+        return __('Custom Domain: enter your own checkout domain, for example checkout.yourdomain.com. PayGate addresses such as checkout.paygate.to are no longer accepted.');
     }
 }

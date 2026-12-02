@@ -2,8 +2,9 @@
 /**
  * PayGate.to crypto API client.
  *
- * - API host: the merchant's dedicated API endpoint (e.g. api-yourshop-1a2b….paygate.to) from the
- *   "API Domain" setting, or the shared api.paygate.to.
+ * - API host: the merchant's dedicated API endpoint (e.g. api-yourshop-1a2b….paygate.to) or own API
+ *   domain from the "API Domain" setting. The shared api.paygate.to no longer accepts store traffic;
+ *   with no host set, no request is made.
  * - Coin list: the live list from crypto/info.php, flattened into one map keyed by coin id
  *   ("btc", "erc20_usdc", "avax-c_usdc.e"); the API path of a coin is its id with "_" replaced by "/".
  *   Cached for an hour; the last known list is kept if PayGate cannot be reached.
@@ -44,6 +45,10 @@ class Api
      */
     public function get($host, $path, array $query = [])
     {
+        if ((string) $host === '') {
+            return null;
+        }
+
         $url = 'https://' . $host . '/crypto/' . ltrim($path, '/');
 
         if ($query) {
@@ -63,6 +68,10 @@ class Api
      */
     public function postJson($host, $path, array $payload)
     {
+        if ((string) $host === '') {
+            return null;
+        }
+
         return $this->request('https://' . $host . '/crypto/' . ltrim($path, '/'), (string) json_encode($payload));
     }
 

@@ -6,11 +6,12 @@ use PayGate\CryptoPayment\Model\Config;
 class ApiDomain extends Domain
 {
     /**
+     * @param string $host
      * @return string
      */
-    protected function defaultHost()
+    protected function checkHost($host)
     {
-        return Config::DEFAULT_API_DOMAIN;
+        return Config::apiHost($host);
     }
 
     /**
@@ -18,6 +19,6 @@ class ApiDomain extends Domain
      */
     protected function errorMessage()
     {
-        return __('API Domain: enter a domain name only, for example api-yourshop-1a2b3c4d5e6f7a8b9c0d1e2f.paygate.to');
+        return __('API Domain: enter your free dedicated API endpoint, for example api-yourshop-1a2b3c4d5e6f7a8b9c0d1e2f.paygate.to, or your own API domain. The shared api.paygate.to is no longer accepted.');
     }
 }

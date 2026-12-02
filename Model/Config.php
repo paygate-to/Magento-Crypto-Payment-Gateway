@@ -15,8 +15,6 @@ class Config
     /** Order status "Awaiting crypto payment" (state: Pending Payment), see Setup/Patch/Data/AddPendingStatus. */
     const PENDING_STATUS = 'paygate_crypto_pending';
 
-    const DEFAULT_API_DOMAIN = 'api.paygate.to';
-    const DEFAULT_CHECKOUT_DOMAIN = 'checkout.paygate.to';
 
     /** Payout wallet per network family accepted by crypto/multi-hosted-wallet.php */
     const MULTI_WALLETS = ['evm', 'btc', 'bitcoincash', 'ltc', 'doge', 'solana', 'trc20', 'xmr', 'zec', 'ton', 'xrp'];
@@ -82,7 +80,7 @@ class Config
      */
     public function getApiDomain($storeId = null)
     {
-        return self::normaliseHost($this->value('payment/paygate_crypto_common/api_domain', $storeId), self::DEFAULT_API_DOMAIN);
+        return self::apiHost($this->value('payment/paygate_crypto_common/api_domain', $storeId));
     }
 
     /**
@@ -91,7 +89,49 @@ class Config
      */
     public function getCheckoutDomain($storeId = null)
     {
-        return self::normaliseHost($this->getMethodValue(self::METHOD_MULTI, 'checkout_domain', $storeId), self::DEFAULT_CHECKOUT_DOMAIN);
+        return self::checkoutHost($this->getMethodValue(self::METHOD_MULTI, 'checkout_domain', $storeId));
+    }
+
+    /**
+     * API host for an "API Domain" value: a dedicated PayGate endpoint (api-….paygate.to) or your
+     * own API domain. The shared api.paygate.to no longer accepts store traffic: '' when not set up.
+     *
+     * @param string $value
+     * @return string
+     */
+    public static function apiHost($value)
+    {
+        $host = self::normaliseHost($value, '');
+
+        if (preg_match('/^api-(?:[a-z0-9]{1,34}-)?[0-9a-f]{24}\.paygate\.to$/', $host)) {
+            return $host;
+        }
+
+        return self::isPayGateHost($host) ? '' : $host;
+    }
+
+    /**
+     * Your own checkout domain; PayGate addresses such as checkout.paygate.to are not accepted ('' when not set up).
+     *
+     * @param string $value
+     * @return string
+     */
+    public static function checkoutHost($value)
+    {
+        $host = self::normaliseHost($value, '');
+
+        return self::isPayGateHost($host) ? '' : $host;
+    }
+
+    /**
+     * PayGate's own addresses (paygate.to / paygate.sbs and their subdomains).
+     *
+     * @param string $host
+     * @return bool
+     */
+    public static function isPayGateHost($host)
+    {
+        return $host === 'paygate.to' || $host === 'paygate.sbs' || (bool) preg_match('/\.paygate\.(to|sbs)$/', (string) $host);
     }
 
     /**

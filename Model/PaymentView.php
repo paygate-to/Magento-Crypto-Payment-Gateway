@@ -87,7 +87,8 @@ class PaymentView
 
         // payment_token is passed exactly as returned by PayGate (already URL-encoded).
         $url = 'https://' . $this->config->getCheckoutDomain($storeId) . '/crypto/hosted.php?payment_token=' . $record['payment_token']
-            . '&add_fees=' . ((int) $record['fees'] ? '1' : '0');
+            . '&add_fees=' . ((int) $record['fees'] ? '1' : '0')
+            . '&domain=' . rawurlencode($this->config->getCheckoutDomain($storeId));
 
         foreach (['logo' => 'logo_url', 'background' => 'background_color', 'theme' => 'theme_color', 'button' => 'button_color'] as $param => $field) {
             $value = $this->config->getMethodValue(Config::METHOD_MULTI, $field, $storeId);

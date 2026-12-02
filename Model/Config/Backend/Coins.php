@@ -58,7 +58,7 @@ class Coins extends Value
 
         $saved = json_decode((string) $this->getOldValue(), true);
         $saved = is_array($saved) ? $saved : [];
-        $apiDomain = Config::normaliseHost((string) $this->_config->getValue('payment/paygate_crypto_common/api_domain', $this->getScope() ?: 'default', $this->getScopeCode()), Config::DEFAULT_API_DOMAIN);
+        $apiDomain = Config::apiHost((string) $this->_config->getValue('payment/paygate_crypto_common/api_domain', $this->getScope() ?: 'default', $this->getScopeCode()));
         $map = $this->api->getCoinMap($apiDomain, false) + $saved;
         $coins = [];
         $errors = [];

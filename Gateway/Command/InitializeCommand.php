@@ -90,6 +90,11 @@ class InitializeCommand implements CommandInterface
         ]);
 
         $api = $this->config->getApiDomain($storeId);
+
+        // The store's own API endpoint (and, for Multicoin, its own checkout domain) is required
+        if ($api === '' || ($method !== Config::METHOD_COIN && $this->config->getCheckoutDomain($storeId) === '')) {
+            throw new LocalizedException(__('This payment method is not set up yet. Please choose another payment method or contact us.'));
+        }
         $record = [
             'increment_id' => $incrementId,
             'store_id' => $storeId,

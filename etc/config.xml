@@ -4,7 +4,7 @@
         <payment>
             <!-- Settings shared by both crypto payment methods -->
             <paygate_crypto_common>
-                <api_domain>api.paygate.to</api_domain>
+                <api_domain/>
                 <tolerance>0.99</tolerance>
                 <fees>0</fees>
                 <cancel_after>48</cancel_after>
@@ -39,7 +39,7 @@
                 <model>PayGateCryptoMultiFacade</model>
                 <title>Cryptocurrency (all coins)</title>
                 <description>Choose your coin on the secure crypto checkout page.</description>
-                <checkout_domain>checkout.paygate.to</checkout_domain>
+                <checkout_domain/>
                 <logo_url/>
                 <background_color/>
                 <theme_color/>

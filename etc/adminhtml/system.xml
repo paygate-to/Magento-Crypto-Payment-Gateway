@@ -12,7 +12,7 @@
                         <label>API Domain</label>
                         <config_path>payment/paygate_crypto_common/api_domain</config_path>
                         <backend_model>PayGate\CryptoPayment\Model\Config\Backend\ApiDomain</backend_model>
-                        <comment><![CDATA[Your free dedicated API endpoint from the <a href="https://paygate.to/white-label-api-custom-domain-guide/#dedicated-endpoint" target="_blank" rel="noopener">custom domain guide</a>, for example api-yourshop-1a2b&hellip;.paygate.to. Leave as api.paygate.to to use the shared API.]]></comment>
+                        <comment><![CDATA[Required. Your free dedicated API endpoint from the <a href="https://paygate.to/white-label-api-custom-domain-guide/#dedicated-endpoint" target="_blank" rel="noopener">custom domain guide</a>, for example api-yourshop-1a2b&hellip;.paygate.to, or your own API domain. The shared api.paygate.to is no longer accepted.]]></comment>
                     </field>
                     <field id="tolerance" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1">
                         <label>Underpaid Tolerance</label>
@@ -97,7 +97,7 @@
                         <label>Custom Domain</label>
                         <config_path>payment/paygate_crypto_multi/checkout_domain</config_path>
                         <backend_model>PayGate\CryptoPayment\Model\Config\Backend\CheckoutDomain</backend_model>
-                        <comment><![CDATA[Domain of the hosted checkout page. Leave as checkout.paygate.to, or use your own domain from the <a href="https://paygate.to/white-label-api-custom-domain-guide/" target="_blank" rel="noopener">custom domain guide</a>.]]></comment>
+                        <comment><![CDATA[Required for Multicoin. Your own domain for the hosted checkout page, for example checkout.yourdomain.com, from the <a href="https://paygate.to/white-label-api-custom-domain-guide/" target="_blank" rel="noopener">custom domain guide</a>. PayGate addresses such as checkout.paygate.to are no longer accepted.]]></comment>
                     </field>
                     <field id="wallet_evm" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1">
                         <label>EVM Wallet (ETH, ERC20, BEP20, Polygon, Arbitrum, Base, Optimism, Avalanche-C)</label>

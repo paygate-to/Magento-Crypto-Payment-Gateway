@@ -219,7 +219,7 @@ class Index implements HttpGetActionInterface
 
         $currency = (string) $payment['currency'];
         $path = Api::coinPath($paidCoin);
-        $apiHost = Config::normaliseHost((string) $payment['api_host'], Config::DEFAULT_API_DOMAIN);
+        $apiHost = Config::apiHost((string) $payment['api_host']);
         $info = $this->api->get($apiHost, $path . '/info.php');
 
         if (!isset($info['prices'][$currency]) || !is_numeric($info['prices'][$currency])) {

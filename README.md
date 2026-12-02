@@ -12,7 +12,7 @@ Magento 2 crypto payment gateway with instant payouts. No KYC crypto payment gat
 * The quoted coin amount is honoured for 3 hours, whatever the exchange rate does.
 * If the customer sends less than the order total, the rest can be sent to the same address and both payments are added up.
 * If the customer made a mistake sending to the wrong token or sending through the wrong network our system will still forward the crypto to you automatically for all supported tokens across all chains.
-* Works with your own dedicated API endpoint and custom checkout domain from the [white label guide](https://paygate.to/white-label-api-custom-domain-guide/).
+* Requires your own dedicated API endpoint, plus your own checkout domain for Multicoin, from the [white label guide](https://paygate.to/white-label-api-custom-domain-guide/). The shared api.paygate.to and checkout.paygate.to no longer accept store payments.
 * 1% flat rate fee + blockchain fees.
 * You can accept payments worldwide without restrictions due to the decentralized nature of how cryptocurrencies work.
 * Multi-currency support.
@@ -50,7 +50,7 @@ Go to **Stores >> Configuration >> Sales >> Payment Methods >> PayGate.to Crypto
 
 * **Individual coins**: the customer picks a coin at checkout and pays with the QR code on your order confirmation page. Tick the coins you want to accept and insert your wallet address for each of them.
 * **Multicoin**: the customer picks any coin on the hosted multi-coin checkout page. Insert one wallet per network you want to accept.
-* Optional: paste your dedicated endpoint into **API Domain**, and your custom checkout domain into **Custom Domain** (Multicoin).
+* Required: paste your free dedicated API endpoint (api-….paygate.to) or your own API domain into **API Domain**, and your own checkout domain into **Custom Domain** (Multicoin). Until they are set, customers who choose PayGate see "This payment method is not set up yet".
 * **Cancel Unpaid Orders After**: unpaid orders are cancelled after this many hours (48 by default, 0 = never) and their stock is released. Orders that received a payment are never cancelled automatically. Requires Magento cron.
 
 A payment option stays hidden at checkout until it has at least one wallet. Use self-custodial wallets that you control, never exchange deposit addresses.
