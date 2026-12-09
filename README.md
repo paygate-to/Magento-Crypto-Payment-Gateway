@@ -13,6 +13,7 @@ Magento 2 crypto payment gateway with instant payouts. No KYC crypto payment gat
 * If the customer sends less than the order total, the rest can be sent to the same address and both payments are added up.
 * If the customer made a mistake sending to the wrong token or sending through the wrong network our system will still forward the crypto to you automatically for all supported tokens across all chains.
 * Requires your own dedicated API endpoint, plus your own checkout domain for Multicoin, from the [white label guide](https://paygate.to/white-label-api-custom-domain-guide/). The shared api.paygate.to and checkout.paygate.to no longer accept store payments.
+* No domain name? Use the free `workers.dev` address of a Cloudflare worker as your checkout domain, for example `paygate-api.your-subdomain.workers.dev` ([no-domain setup with screenshots](https://paygate.to/white-label-api-custom-domain-guide/#no-domain)).
 * 1% flat rate fee + blockchain fees.
 * You can accept payments worldwide without restrictions due to the decentralized nature of how cryptocurrencies work.
 * Multi-currency support.
