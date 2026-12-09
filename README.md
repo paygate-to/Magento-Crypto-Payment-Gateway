@@ -75,7 +75,7 @@ Full guide: [paygate.to/crypto-payment-gateway-no-kyc-instant-payouts](https://p
 
 ![Accepted Coins in Stores › Configuration › Payment Methods](docs/screenshots/mg-crypto-05-coins.png)
 
-![Multicoin wallets including Solana, Monero and Zcash](docs/screenshots/mg-crypto-06-multicoin.png)
+![Multicoin: Custom Domain and wallets including Solana, Monero and Zcash](docs/screenshots/mg-crypto-06-multicoin.png)
 
 ![Coin selection at checkout](docs/screenshots/mg-crypto-07-checkout.png)
 
